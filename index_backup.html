@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Apricot Equipments supplies precision dental carts, UV sterilization cabinets, and Class B autoclaves for dental hospitals, clinics, and practitioners.">
+    <link rel="icon" type="image/png" href="./assets/favicon.png">
+    <title>Apricot Equipments | Dental Equipment & Solutions</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter (clean UI) + Georgia/Bach fallback for brand headings -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        apricot: {
+                            green: '#6BB032',      // Primary Leaf Green
+                            greenDark: '#1E8A2E',  // Deep Forest Green
+                            orange: '#F27D0C',     // Apricot Orange
+                            orangeDark: '#D96B00', // Orange hover state
+                            cream: '#F8FAF5',      // Subtle off-white green tint
+                            warm: '#FFF8F2',       // Subtle off-white apricot tint
+                            slate: '#1E293B',      // Dark Neutral Slate
+                        }
+                    },
+                    fontFamily: {
+                        brand: ['"Bach"', 'Georgia', '"Playfair Display"', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .modal-enter {
+            animation: modalFadeIn 0.25s ease-out forwards;
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.96) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .card-hover {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 30px -12px rgba(107, 176, 50, 0.14);
+        }
+    </style>
+</head>
+<body class="bg-white text-apricot-slate font-sans antialiased selection:bg-apricot-orange/20 selection:text-apricot-orangeDark">
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+
+                <!-- Left: Exact Apricot Brand Logo Image -->
+                <a href="#home" class="flex items-center shrink-0 focus:outline-none">
+                    <img 
+                        src="./assets/logo.jpeg" 
+                        alt="Apricot Equipments Logo" 
+                        class="h-10 sm:h-12 w-auto object-contain mix-blend-multiply"
+                    >
+                </a>
+
+                <!-- Center: Live Search Bar (Desktop) -->
+                <div class="hidden md:flex flex-1 max-w-md mx-4">
+                    <div class="relative w-full">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                            <svg class="h-4 w-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.35-5.65a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                        </div>
+                        <input 
+                            type="text" 
+                            id="desktop-search"
+                            oninput="handleSearch(this.value)"
+                            placeholder="Search dental chair, scanner cart, GBT cart, UV cabinet, autoclave..." 
+                            class="w-full pl-10 pr-9 py-2.5 text-sm bg-apricot-cream border border-gray-200 rounded-full focus:outline-none focus:ring-2 focus:ring-apricot-green/40 focus:border-apricot-green transition placeholder-gray-400"
+                        >
+                        <button 
+                            type="button" 
+                            id="desktop-search-clear"
+                            onclick="clearSearch()"
+                            class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-apricot-orange"
+                            aria-label="Clear search"
+                        >
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: Navigation Links & Contact Button -->
+                <nav class="hidden md:flex items-center gap-6 shrink-0">
+                    <a href="#products" class="text-sm font-medium text-gray-700 hover:text-apricot-greenDark transition">Our Equipment</a>
+                    <a href="#about" class="text-sm font-medium text-gray-700 hover:text-apricot-greenDark transition">About Us</a>
+                    <a 
+                        href="#contact" 
+                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-apricot-orange hover:bg-apricot-orangeDark text-white text-sm font-semibold shadow-sm shadow-apricot-orange/30 transition transform active:scale-95"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                        Contact Us
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex md:hidden items-center gap-2">
+                    <a 
+                        href="#contact" 
+                        class="px-3.5 py-2 rounded-full bg-apricot-orange text-white text-xs font-semibold shadow-sm"
+                    >
+                        Contact Us
+                    </a>
+                    <button 
+                        onclick="toggleMobileMenu()" 
+                        class="p-2 rounded-xl text-gray-600 hover:bg-apricot-cream focus:outline-none"
+                        aria-label="Toggle Menu"
+                    >
+                        <svg id="mobile-menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Dropdown Menu + Search -->
+            <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-gray-100 space-y-3">
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                        <svg class="h-4 w-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.35-5.65a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="mobile-search"
+                        oninput="handleSearch(this.value)"
+                        placeholder="Search products..." 
+                        class="w-full pl-10 pr-4 py-2.5 text-sm bg-apricot-cream border border-gray-200 rounded-full focus:outline-none focus:ring-2 focus:ring-apricot-green/40"
+                    >
+                </div>
+                <div class="flex flex-col space-y-1 px-1">
+                    <a href="#products" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-apricot-cream hover:text-apricot-greenDark">Our Equipment</a>
+                    <a href="#about" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-apricot-cream hover:text-apricot-greenDark">About Us</a>
+                    <a href="#contact" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-apricot-cream hover:text-apricot-greenDark">Inquiry Form</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO BANNER ==================== -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-br from-apricot-cream via-white to-apricot-warm border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                <!-- Left Column: Heading, Copy & Request a Quote CTA -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-apricot-green/20 text-[11px] font-bold uppercase tracking-wider text-apricot-greenDark shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-apricot-orange"></span>
+                        Dental Innovation. Professional Excellence.
+                    </span>
+
+                    <h1 class="font-brand text-4xl sm:text-5xl font-bold text-apricot-green leading-[1.12] tracking-tight">
+                        Advancing Dentistry with Smarter Solutions
+                    </h1>
+
+                    <p class="text-sm sm:text-base text-gray-600 leading-relaxed">
+                        Innovative, reliable, and thoughtfully engineered dental equipment supporting dental professionals in delivering better patient care and clinical efficiency.
+                    </p>
+
+                    <div class="pt-1 flex flex-wrap items-center gap-4">
+                        <button 
+                            onclick="openInquiryModal()" 
+                            class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-apricot-orange hover:bg-apricot-orangeDark text-white text-sm font-semibold shadow-md shadow-apricot-orange/25 transition transform active:scale-95"
+                        >
+                            Request a Quote
+                        </button>
+                    </div>
+
+                    <div class="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-gray-600">
+                        <span class="inline-flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-apricot-green shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            Quality Certified
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-apricot-green shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            Direct Clinic Pricing
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-apricot-green shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            Responsive Support
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Right Column: Full, Uncropped, Sharp Equipment Banner -->
+                <div class="lg:col-span-7">
+                    <div class="rounded-3xl overflow-hidden shadow-2xl shadow-apricot-green/10 border border-gray-100 bg-white">
+                        <img 
+                            id="hero-banner-img"
+                            src="./assets/banner.webp" 
+                            alt="Apricot Equipments Dental Equipment & Solutions Banner" 
+                            class="w-full h-auto block object-contain"
+                        >
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PRODUCTS / EQUIPMENT SECTION ==================== -->
+    <section id="products" class="scroll-mt-20 py-14 sm:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header & Category Filter -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-apricot-orange">Product Catalog</span>
+                    <h2 class="font-brand text-3xl sm:text-4xl font-bold text-apricot-green mt-1">Our Equipment</h2>
+                    <p class="text-gray-600 mt-2 max-w-2xl">
+                        Explore our precision dental equipment lineup. Click <strong>Inquire Now</strong> on any item for technical specifications and institutional pricing.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="setCategory('All')" data-cat="All" class="cat-pill px-4 py-1.5 rounded-full text-xs font-semibold transition bg-apricot-green text-white shadow-sm">
+                        All Equipment
+                    </button>
+                    <button type="button" onclick="setCategory('Dental Unit')" data-cat="Dental Unit" class="cat-pill px-4 py-1.5 rounded-full text-xs font-semibold transition bg-apricot-cream text-gray-700 hover:bg-apricot-green/10 border border-gray-200">
+                        Dental Units
+                    </button>
+                    <button type="button" onclick="setCategory('Clinical Cart')" data-cat="Clinical Cart" class="cat-pill px-4 py-1.5 rounded-full text-xs font-semibold transition bg-apricot-cream text-gray-700 hover:bg-apricot-green/10 border border-gray-200">
+                        Clinical Carts
+                    </button>
+                    <button type="button" onclick="setCategory('Sterilization')" data-cat="Sterilization" class="cat-pill px-4 py-1.5 rounded-full text-xs font-semibold transition bg-apricot-cream text-gray-700 hover:bg-apricot-green/10 border border-gray-200">
+                        Sterilization
+                    </button>
+                    <span id="results-count" class="ml-1 text-xs font-medium px-3 py-1.5 rounded-full bg-gray-100 text-gray-600">
+                        Showing 5 of 5 items
+                    </span>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated dynamically via JavaScript -->
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="no-results" class="hidden text-center py-16 px-4 bg-apricot-cream rounded-3xl border border-dashed border-apricot-green/30">
+                <svg class="w-12 h-12 mx-auto text-apricot-green/60 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-4.35-4.35m1.35-5.65a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+                <h3 class="font-brand text-xl font-semibold text-gray-800">No matching equipment found</h3>
+                <p class="text-sm text-gray-500 mt-1 mb-4">Try searching for "scanner cart", "GBT cart", "UV cabinet", or "autoclave".</p>
+                <button onclick="clearSearch()" class="px-5 py-2 rounded-full bg-apricot-green text-white text-sm font-medium hover:bg-apricot-greenDark transition">
+                    Reset Search
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT US SECTION ==================== -->
+    <section id="about" class="scroll-mt-20 py-14 sm:py-20 bg-apricot-cream border-y border-apricot-green/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column: Brand Story -->
+                <div class="lg:col-span-6 space-y-5">
+                    <span class="text-xs font-bold uppercase tracking-widest text-apricot-orange">About Apricot Equipments</span>
+                    <h2 class="font-brand text-3xl sm:text-4xl font-bold text-apricot-green leading-tight">
+                        Committed to Smarter Dental Solutions
+                    </h2>
+                    <p class="text-gray-600 leading-relaxed">
+                        At <strong class="text-apricot-greenDark font-semibold">Apricot Equipments</strong>, we are committed to bringing innovative, reliable and thoughtfully engineered solutions to the dental industry.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed">
+                        Our focus is on developing and delivering modern dental equipment and products that support dental professionals in providing better patient care, improved clinical efficiency and a superior practice experience.
+                    </p>
+                    <div class="pt-2">
+                        <a href="#contact" class="inline-flex items-center gap-2 font-semibold text-apricot-orange hover:text-apricot-orangeDark transition">
+                            Connect with our team
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: 3 Highlight Cards -->
+                <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4">
+                    <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-apricot-green/10 text-apricot-greenDark flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900 text-base">Direct Clinic Supply</h3>
+                            <p class="text-sm text-gray-600 mt-1">Streamlined sourcing tailored for individual dental clinics and hospital departments.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-apricot-orange/10 text-apricot-orange flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900 text-base">Quality &amp; Precision</h3>
+                            <p class="text-sm text-gray-600 mt-1">Built for durability, clinical hygiene standards, and smooth daily operation.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-apricot-green/10 text-apricot-greenDark flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900 text-base">Prompt Support</h3>
+                            <p class="text-sm text-gray-600 mt-1">Quick responses to product inquiries, specifications, and technical questions.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BOTTOM CONTACT / INQUIRY SECTION ==================== -->
+    <section id="contact" class="scroll-mt-20 py-12 sm:py-16 bg-apricot-warm/50 border-t border-gray-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+                <!-- Left Column: Direct Clinical Contact Info -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-apricot-orange">Get In Touch</span>
+                        <h2 class="font-brand text-3xl sm:text-4xl font-bold text-apricot-green mt-1">Send an Inquiry</h2>
+                        <p class="text-sm sm:text-base text-gray-600 mt-3 leading-relaxed">
+                            Equipping a dental hospital, group practice, or private clinic? Request specifications, bulk pricing, and delivery timelines directly from our team.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3 pt-1">
+                        <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white border border-gray-200/80 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-apricot-green/10 text-apricot-greenDark flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-gray-400">Email</p>
+                                <p class="text-sm font-medium text-gray-800">inquiry@apricotequipments.com</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white border border-gray-200/80 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-apricot-orange/10 text-apricot-orange flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-gray-400">Phone</p>
+                                <p class="text-sm font-medium text-gray-800">+91 98880 28199</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white border border-gray-200/80 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-apricot-green/10 text-apricot-greenDark flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-gray-400">Response Time</p>
+                                <p class="text-sm font-medium text-gray-800">Within 1 business day</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Compact, Uniform Inquiry Form -->
+                <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-gray-200/80 p-6 sm:p-8">
+                    <form id="bottom-contact-form" onsubmit="handleFormSubmit(event, 'bottom-form-success', 'bottom-contact-form')" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 mb-1.5">Full Name *</label>
+                                <input type="text" required placeholder="Dr. Aarav Sharma" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-apricot-green/35 focus:border-apricot-green text-sm transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 mb-1.5">Clinic / Hospital Name</label>
+                                <input type="text" placeholder="Smile Care Dental Clinic" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-apricot-green/35 focus:border-apricot-green text-sm transition">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 mb-1.5">Email Address *</label>
+                                <input type="email" required placeholder="clinic@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-apricot-green/35 focus:border-apricot-green text-sm transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 mb-1.5">Phone Number *</label>
+                                <input type="tel" required placeholder="+91 98765 43210" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-apricot-green/35 focus:border-apricot-green text-sm transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1.5">Product of Interest</label>
+                            <select id="bottom-product-select" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-apricot-green/35 focus:border-apricot-green text-sm text-gray-800 transition">
+                                <option value="General Inquiry">General Inquiry / Multiple Products</option>
+                                <option value="Dental Chairs & Units">Dental Chairs &amp; Units</option>
+                                <option value="ApriCart Scanner Cart">ApriCart Scanner Cart</option>
+                                <option value="ApriCart Air Polisher / GBT Cart">ApriCart Air Polisher / GBT Cart</option>
+                                <option value="Apricot UV Cabinet">Apricot UV Cabinet</option>
+                                <option value="Apricot 23L Class B Autoclave">Apricot 23L Class B Autoclave</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1.5">Message / Requirements *</label>
+                            <textarea rows="3" required placeholder="Tell us about your requirements, quantity, or preferred delivery timeline..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-apricot-green/35 focus:border-apricot-green text-sm transition resize-none"></textarea>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                            <p class="text-xs text-gray-500">
+                                Direct quotation &amp; technical support for dental practices.
+                            </p>
+                            <button type="submit" class="w-full sm:w-auto px-7 py-3 rounded-full bg-apricot-orange hover:bg-apricot-orangeDark text-white font-semibold text-sm shadow-sm shadow-apricot-orange/25 transition transform active:scale-95">
+                                Submit Inquiry
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Success Message -->
+                    <div id="bottom-form-success" class="hidden text-center py-8 space-y-3">
+                        <div class="w-14 h-14 mx-auto rounded-full bg-apricot-green/15 text-apricot-greenDark flex items-center justify-center">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        </div>
+                        <h3 class="font-brand text-2xl font-bold text-gray-800">Thank You for Your Inquiry!</h3>
+                        <p class="text-sm text-gray-600 max-w-md mx-auto">
+                            Your message has been received. Our Apricot Equipments team will contact you shortly with details and pricing.
+                        </p>
+                        <button onclick="resetForm('bottom-form-success', 'bottom-contact-form')" class="mt-2 px-5 py-2 rounded-full border border-apricot-green text-apricot-greenDark text-xs font-semibold hover:bg-apricot-cream transition">
+                            Send Another Inquiry
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-white border-t border-gray-200 text-gray-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-gray-100">
+                
+                <!-- Brand -->
+                <div class="space-y-3">
+                    <img 
+                        src="./assets/logo.jpeg" 
+                        alt="Apricot Equipments Logo" 
+                        class="h-10 w-auto object-contain mix-blend-multiply"
+                    >
+                    <p class="text-sm text-gray-500 max-w-xs leading-relaxed">
+                        Apricot Equipments: Precision dental equipment &amp; sterilization solutions for modern clinics and hospitals.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-sm font-semibold text-gray-900 uppercase tracking-wider mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#home" class="hover:text-apricot-orange transition">Home</a></li>
+                        <li><a href="#products" class="hover:text-apricot-orange transition">Our Equipment</a></li>
+                        <li><a href="#about" class="hover:text-apricot-orange transition">About Us</a></li>
+                        <li><a href="#contact" class="hover:text-apricot-orange transition">Contact &amp; Inquiry</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info (Easy to update later) -->
+                <div>
+                    <h4 class="text-sm font-semibold text-gray-900 uppercase tracking-wider mb-4">Contact Details</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-500">
+                        <li class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-apricot-orange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            <span>inquiry@apricotequipments.com</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-apricot-orange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                            <span>+91 98880 28199</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <svg class="w-4 h-4 text-apricot-orange shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            <span>Apricot Equipments, Ludhiana, Punjab, India</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
+                <p>&copy; 2026 Apricot Equipments. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== INQUIRY POP-UP MODAL ==================== -->
+    <div id="inquiry-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm" onclick="handleModalBackdropClick(event)">
+        <div class="modal-enter relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-gray-100 overflow-hidden">
+            
+            <!-- Modal Header -->
+            <div class="bg-apricot-cream px-6 py-5 border-b border-gray-100 flex items-center justify-between">
+                <div>
+                    <h3 class="font-brand text-2xl font-bold text-apricot-green">Quick Inquiry</h3>
+                    <p class="text-xs text-gray-500 mt-0.5">We typically respond within 1 business day.</p>
+                </div>
+                <button onclick="closeInquiryModal()" class="p-2 rounded-full text-gray-400 hover:text-gray-700 hover:bg-white transition" aria-label="Close modal">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 max-h-[80vh] overflow-y-auto">
+                <form id="modal-contact-form" onsubmit="handleFormSubmit(event, 'modal-form-success', 'modal-contact-form')" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1.5">Product of Interest</label>
+                        <select id="modal-product-select" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50/70 focus:bg-white text-gray-800 font-medium text-sm focus:outline-none focus:ring-2 focus:ring-apricot-green/35 focus:border-apricot-green transition">
+                            <option value="General Inquiry">General Inquiry / Multiple Products</option>
+                            <option value="Dental Chairs & Units">Dental Chairs &amp; Units</option>
+                            <option value="ApriCart Scanner Cart">ApriCart Scanner Cart</option>
+                            <option value="ApriCart Air Polisher / GBT Cart">ApriCart Air Polisher / GBT Cart</option>
+                            <option value="Apricot UV Cabinet">Apricot UV Cabinet</option>
+                            <option value="Apricot 23L Class B Autoclave">Apricot 23L Class B Autoclave</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1.5">Your Name *</label>
+                            <input type="text" required placeholder="Dr. Aarav Sharma" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50/70 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-apricot-green/35 focus:border-apricot-green transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1.5">Phone *</label>
+                            <input type="tel" required placeholder="+91 98765 43210" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50/70 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-apricot-green/35 focus:border-apricot-green transition">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1.5">Email Address *</label>
+                        <input type="email" required placeholder="you@clinic.com" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50/70 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-apricot-green/35 focus:border-apricot-green transition">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1.5">Message</label>
+                        <textarea rows="3" placeholder="Ask about pricing, warranty, or specifications..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50/70 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-apricot-green/35 focus:border-apricot-green transition resize-none"></textarea>
+                    </div>
+
+                    <div class="pt-2 flex items-center justify-end gap-3">
+                        <button type="button" onclick="closeInquiryModal()" class="px-5 py-2.5 rounded-full text-sm font-medium text-gray-600 hover:bg-gray-100 transition">
+                            Cancel
+                        </button>
+                        <button type="submit" class="px-6 py-2.5 rounded-full bg-apricot-orange hover:bg-apricot-orangeDark text-white text-sm font-semibold shadow-sm transition transform active:scale-95">
+                            Send Inquiry
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Modal Success State -->
+                <div id="modal-form-success" class="hidden text-center py-6 space-y-3">
+                    <div class="w-14 h-14 mx-auto rounded-full bg-apricot-green/15 text-apricot-greenDark flex items-center justify-center">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    </div>
+                    <h4 class="font-brand text-xl font-bold text-gray-800">Inquiry Sent!</h4>
+                    <p class="text-sm text-gray-600">Thanks for reaching out to Apricot Equipments. We will get back to you soon.</p>
+                    <button onclick="closeInquiryModal(); resetForm('modal-form-success', 'modal-contact-form')" class="mt-2 px-6 py-2 rounded-full bg-apricot-green text-white text-sm font-medium hover:bg-apricot-greenDark transition">
+                        Done
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // Core Product Catalog Data
+        const products = [
+            {
+                id: 'dental-chair',
+                name: 'Dental Chairs & Units',
+                category: 'Dental Unit',
+                badge: '',
+                description: 'Designed for comfort, functionality and clinical efficiency.',
+                specs: [],
+                images: [
+                    { src: './assets/dental-chair.png', label: 'View' }
+                ],
+                activeImageIndex: 0,
+                accent: 'green'
+            },
+            {
+                id: 'scanner-cart',
+                name: 'ApriCart Scanner Cart',
+                category: 'Clinical Cart',
+                badge: 'Dual Scanner Holders',
+                description: 'A practical and sturdy mobile cart designed to accommodate intraoral scanners while keeping essential accessories organised and easily accessible.',
+                specs: [],
+                images: [
+                    { src: './assets/scanner-cart.jpg', label: 'View' }
+                ],
+                activeImageIndex: 0,
+                accent: 'green'
+            },
+            {
+                id: 'gbt-cart',
+                name: 'ApriCart Air Polisher / GBT Cart',
+                category: 'Clinical Cart',
+                badge: 'Spacious Top Tray',
+                description: 'A modern, mobile cart designed to accommodate air polishers and Guided Biofilm Therapy (GBT) units, offering convenient storage and an organised clinical workspace.',
+                specs: [],
+                images: [
+                    { src: './assets/gbt-cart.jpg', label: 'View' }
+                ],
+                activeImageIndex: 0,
+                accent: 'orange'
+            },
+            {
+                id: 'uv-cabinet',
+                name: 'Apricot UV Cabinet',
+                category: 'Sterilization',
+                badge: '5mm Toughened Glass',
+                description: 'A hygienic UV storage cabinet designed to keep dental instruments protected and ready for use.',
+                specs: [],
+                images: [
+                    { src: './assets/uv-cabinet.jpg', label: 'View' }
+                ],
+                activeImageIndex: 0,
+                accent: 'green'
+            },
+            {
+                id: 'autoclave-23l',
+                name: 'Apricot 23L Class B Autoclave',
+                category: 'Sterilization',
+                badge: '23L Digital Display',
+                description: 'A compact Class B autoclave featuring advanced digital controls and a stainless steel chamber for professional instrument sterilization.',
+                specs: [],
+                images: [
+                    { src: './assets/autoclave-front.jpg', label: 'Exterior View' },
+                    { src: './assets/autoclave-open.jpg', label: 'Chamber View' }
+                ],
+                activeImageIndex: 0,
+                accent: 'orange'
+            }
+        ];
+
+        let currentSearchQuery = '';
+        let currentCategory = 'All';
+
+        // Category Filter Pill Handler
+        function setCategory(category) {
+            currentCategory = category;
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                const isActive = btn.dataset.cat === category;
+                btn.className = isActive
+                    ? 'cat-pill px-4 py-1.5 rounded-full text-xs font-semibold transition bg-apricot-green text-white shadow-sm'
+                    : 'cat-pill px-4 py-1.5 rounded-full text-xs font-semibold transition bg-apricot-cream text-gray-700 hover:bg-apricot-green/10 border border-gray-200';
+            });
+            renderProducts();
+        }
+
+        // Switch image view (used by Autoclave Exterior / Chamber View toggle)
+        function switchProductImage(productId, index) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            product.activeImageIndex = index;
+            renderProducts();
+        }
+
+        // Render Product Cards
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const noResults = document.getElementById('no-results');
+            const resultsCount = document.getElementById('results-count');
+
+            const filtered = products.filter(p => {
+                const matchesCategory = currentCategory === 'All' || p.category === currentCategory;
+                const q = currentSearchQuery.trim().toLowerCase();
+                if (!q) return matchesCategory;
+                const matchesQuery = (
+                    p.name.toLowerCase().includes(q) ||
+                    p.category.toLowerCase().includes(q) ||
+                    p.badge.toLowerCase().includes(q) ||
+                    p.description.toLowerCase().includes(q) ||
+                    p.specs.some(s => s.toLowerCase().includes(q))
+                );
+                return matchesCategory && matchesQuery;
+            });
+
+            resultsCount.textContent = `Showing ${filtered.length} of ${products.length} items`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                noResults.classList.remove('hidden');
+                return;
+            }
+
+            noResults.classList.add('hidden');
+            grid.innerHTML = filtered.map(product => {
+                const badgeClass = product.accent === 'green' 
+                    ? 'bg-apricot-green/10 text-apricot-greenDark' 
+                    : 'bg-apricot-orange/10 text-apricot-orangeDark';
+
+                const currentImg = product.images[product.activeImageIndex];
+
+                // Build toggle buttons if product has multiple images (Autoclave)
+                const toggleHtml = product.images.length > 1
+                    ? `<div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1 bg-white/95 backdrop-blur p-1 rounded-full shadow-md border border-gray-200 z-10">
+                        ${product.images.map((img, idx) => `
+                            <button 
+                                type="button"
+                                onclick="switchProductImage('${product.id}', ${idx})"
+                                class="px-2.5 py-1 rounded-full text-[11px] font-semibold transition whitespace-nowrap ${
+                                    idx === product.activeImageIndex
+                                        ? 'bg-apricot-green text-white shadow-sm'
+                                        : 'text-gray-600 hover:bg-gray-100'
+                                }"
+                            >
+                                ${img.label}
+                            </button>
+                        `).join('')}
+                       </div>`
+                    : '';
+
+                const specsHtml = product.specs.map(spec => `
+                    <li class="flex items-start gap-2 text-xs text-gray-600">
+                        <svg class="w-3.5 h-3.5 text-apricot-green shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                        <span>${spec}</span>
+                    </li>
+                `).join('');
+
+                const badgeHtml = product.badge
+                    ? `<span class="inline-block w-fit px-2.5 py-0.5 rounded-full text-[11px] font-semibold mb-3 ${badgeClass}">
+                        ${product.badge}
+                       </span>`
+                    : '';
+
+                const specsListHtml = product.specs.length > 0
+                    ? `<ul class="space-y-1.5 mb-4 flex-1">${specsHtml}</ul>`
+                    : '<div class="flex-1"></div>';
+
+                return `
+                    <article class="card-hover flex flex-col bg-white rounded-3xl border border-gray-200/80 overflow-hidden shadow-sm">
+                        <!-- Image Container -->
+                        <div class="relative h-64 w-full bg-apricot-cream/60 border-b border-gray-100 p-2 flex items-center justify-center">
+                            <img 
+                                src="${currentImg.src}" 
+                                alt="${product.name} (${currentImg.label})" 
+                                class="w-full h-full object-contain rounded-2xl"
+                            >
+
+                            <!-- Category Pill -->
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur text-[11px] font-semibold text-gray-700 shadow-sm border border-gray-100 z-10">
+                                ${product.category}
+                            </span>
+
+                            ${toggleHtml}
+                        </div>
+
+                        <!-- Card Content -->
+                        <div class="p-5 flex-1 flex flex-col">
+                            <h3 class="font-brand text-lg font-bold text-apricot-slate leading-snug mb-2">${product.name}</h3>
+
+                            ${badgeHtml}
+
+                            <p class="text-xs text-gray-600 leading-relaxed mb-3">
+                                ${product.description}
+                            </p>
+
+                            ${specsListHtml}
+
+                            <!-- Inquiry Action -->
+                            <div class="pt-2 mt-auto">
+                                <button 
+                                    onclick="openInquiryModal('${product.name}')"
+                                    class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-full bg-apricot-orange hover:bg-apricot-orangeDark text-white text-sm font-semibold shadow-sm transition transform active:scale-95"
+                                >
+                                    Inquire Now
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // Live Search Logic
+        let lastSearchScrollAt = 0;
+
+        function scrollToProductsIfNeeded() {
+            const productsSection = document.getElementById('products');
+            if (!productsSection) return;
+            const now = Date.now();
+            if (now - lastSearchScrollAt < 700) return;
+            const rect = productsSection.getBoundingClientRect();
+            if (rect.top > 150 || rect.bottom < 120) {
+                lastSearchScrollAt = now;
+                productsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function handleSearch(value) {
+            currentSearchQuery = value;
+            const dInput = document.getElementById('desktop-search');
+            const mInput = document.getElementById('mobile-search');
+            const clearBtn = document.getElementById('desktop-search-clear');
+
+            if (dInput && dInput.value !== value) dInput.value = value;
+            if (mInput && mInput.value !== value) mInput.value = value;
+            if (clearBtn) clearBtn.classList.toggle('hidden', !value);
+
+            renderProducts();
+
+            if (value.trim().length > 0) {
+                scrollToProductsIfNeeded();
+            }
+        }
+
+        function clearSearch() {
+            currentCategory = 'All';
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                const isActive = btn.dataset.cat === 'All';
+                btn.className = isActive
+                    ? 'cat-pill px-4 py-1.5 rounded-full text-xs font-semibold transition bg-apricot-green text-white shadow-sm'
+                    : 'cat-pill px-4 py-1.5 rounded-full text-xs font-semibold transition bg-apricot-cream text-gray-700 hover:bg-apricot-green/10 border border-gray-200';
+            });
+            handleSearch('');
+        }
+
+        // Inquiry Modal Controls
+        function openInquiryModal(productName = 'General Inquiry') {
+            const modal = document.getElementById('inquiry-modal');
+            const select = document.getElementById('modal-product-select');
+            if (select) select.value = productName;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeInquiryModal() {
+            const modal = document.getElementById('inquiry-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        function handleModalBackdropClick(event) {
+            if (event.target.id === 'inquiry-modal') {
+                closeInquiryModal();
+            }
+        }
+
+        // Escape key closes modal
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeInquiryModal();
+        });
+
+        // Mobile Navigation Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Form Submission Handler (Client-side confirmation)
+        function handleFormSubmit(event, successId, formId) {
+            event.preventDefault();
+            document.getElementById(formId).classList.add('hidden');
+            document.getElementById(successId).classList.remove('hidden');
+        }
+
+        function resetForm(successId, formId) {
+            const form = document.getElementById(formId);
+            form.reset();
+            form.classList.remove('hidden');
+            document.getElementById(successId).classList.add('hidden');
+        }
+
+        // Initial Render
+        document.addEventListener('DOMContentLoaded', renderProducts);
+    </script>
+</body>
+</html>
